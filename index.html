@@ -424,7 +424,7 @@ const GATE_APPROACH=3.15,GATE_SPEED=1.15;
 const easeGate=n=>{const f=Math.min(1,Math.max(0,n));return f*f*(3-2*f)};
 let gateState=null,gateSeen=false,gateRAF=0;
 try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch{}
-function gateSrc(){return innerWidth<700?'assets/door-720-r23.mp4':'assets/door-1080-r23.mp4'}
+function gateSrc(){return innerWidth<700?'assets/door-720-r24.mp4':'assets/door-1080-r24.mp4'}
 function focusMain(st){const h=st.root.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 function setGateState(st,s){st.mode=s;st.root.dataset.gate=s;st.console.inert=s==='loading'||s==='intro'||s==='opening'}
 function enterMain(st,{focus=false,remember=true}={}){if(!st.root.isConnected)return;const wasHidden=st.console.inert;setGateState(st,'open');if(remember)gateSeen=true;st.video.pause();st.root.style.setProperty('--gate-caption','1');st.root.style.setProperty('--gate-scene','0');if(wasHidden)window.scrollTo({top:0,behavior:'instant'});if(focus)focusMain(st)}
